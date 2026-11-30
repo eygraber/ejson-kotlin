@@ -1,6 +1,7 @@
 package com.eygraber.ejson.gradle
 
 import com.eygraber.ejson.Ejson
+import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.contentOrNull
@@ -44,7 +45,8 @@ public abstract class EjsonDecryptTask : DefaultTask() {
       outputKey.orNull?.let { key ->
         when(val field = json[key]) {
           is JsonPrimitive -> requireNotNull(field.contentOrNull)
-          else -> field?.toString() ?: "null"
+          is JsonObject, is JsonArray -> field.toString()
+          null -> "null"
         }
       } ?: json.toString()
     }

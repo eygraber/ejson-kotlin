@@ -9,7 +9,6 @@ internal class JsonTokenizer(
 
   @Suppress("NOTHING_TO_INLINE")
   inline fun nextToken(): JsonToken {
-    json.trimStart()
     if(index >= json.length) return JsonToken.EOF()
 
     return when(val char = json[index]) {
